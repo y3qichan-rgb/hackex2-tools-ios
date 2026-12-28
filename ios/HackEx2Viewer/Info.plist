@@ -6,6 +6,10 @@
 	<string>HackEx2 Tools</string>
 	<key>CFBundleName</key>
 	<string>HackEx2Viewer</string>
+	<key>CFBundleExecutable</key>
+	<string>HackEx2Viewer</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
 	<key>CFBundleIdentifier</key>
 	<string>tools.hackex2.viewer</string>
 	<key>CFBundleShortVersionString</key>
