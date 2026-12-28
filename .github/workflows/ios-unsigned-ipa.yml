@@ -3,6 +3,12 @@ name: iOS unsigned IPA (sideload)
 # Builds an UNSIGNED .ipa for AltStore / SideStore sideloading.
 # AltStore/SideStore re-sign it with your Apple ID on install.
 # Nothing is published anywhere; IPA is a workflow artifact only.
+#
+# Matrix version: GitHub-hosted macOS runners have been failing to be
+# acquired (15 min queue timeout, runs #5-#7), so race four runner
+# labels in parallel and keep whichever IPA lands first. The first
+# job to upload its artifact cancels the whole run, so the run shows
+# as "cancelled" even on success - check Artifacts, not the colour.
 
 on:
   workflow_dispatch:
@@ -11,9 +17,22 @@ on:
       - "ios/**"
       - ".github/workflows/ios-unsigned-ipa.yml"
 
+permissions:
+  contents: read
+  actions: write # lets the winning job cancel its queued siblings
+
 jobs:
   build:
-    runs-on: macos-26-intel
+    name: build (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - macos-26-intel
+          - macos-15-intel
+          - macos-26
+          - macos-15
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,5 +72,14 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: HackEx2Viewer-unsigned-ipa
+          name: HackEx2Viewer-unsigned-ipa-${{ matrix.runner }}
           path: HackEx2Viewer-unsigned.ipa
+
+      # First success wins: cancel the run so queued siblings stop
+      # waiting for a runner. The artifact above is already uploaded
+      # and stays downloadable; the run conclusion becomes
+      # "cancelled", which is expected here.
+      - name: Cancel sibling jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel ${{ github.run_id }} --repo ${{ github.repository }} || true
