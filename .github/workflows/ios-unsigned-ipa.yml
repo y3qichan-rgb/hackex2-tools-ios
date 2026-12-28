@@ -1,0 +1,57 @@
+name: iOS unsigned IPA (sideload)
+
+# Builds an UNSIGNED .ipa for AltStore / SideStore sideloading.
+# AltStore/SideStore re-sign it with your Apple ID on install.
+# Nothing is published anywhere; IPA is a workflow artifact only.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-unsigned-ipa.yml"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      # Font binaries are not committed (snapshot push is UTF-8 only);
+      # fetch JetBrains Mono (OFL, licence in ios/.../Fonts/OFL.txt).
+      - name: Fetch JetBrains Mono fonts
+        run: |
+          mkdir -p ios/HackEx2Viewer/Fonts
+          base=https://github.com/JetBrains/JetBrainsMono/raw/master/fonts/ttf
+          curl -fsSL -o ios/HackEx2Viewer/Fonts/JetBrainsMono-Regular.ttf "$base/JetBrainsMono-Regular.ttf"
+          curl -fsSL -o ios/HackEx2Viewer/Fonts/JetBrainsMono-Bold.ttf "$base/JetBrainsMono-Bold.ttf"
+          ls -lh ios/HackEx2Viewer/Fonts/
+
+      - name: Build (no code signing)
+        run: |
+          xcodebuild \
+            -project ios/HackEx2Viewer.xcodeproj \
+            -scheme HackEx2Viewer \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          APP=$(find build -name "HackEx2Viewer.app" -path "*Release-iphoneos*" | head -1)
+          echo "app: $APP"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -r HackEx2Viewer-unsigned.ipa Payload
+          ls -lh HackEx2Viewer-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HackEx2Viewer-unsigned-ipa
+          path: HackEx2Viewer-unsigned.ipa
