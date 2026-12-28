@@ -1,0 +1,44 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		A10000000000000000000100 /* HackEx2ViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000000 /* HackEx2ViewerApp.swift */; };
+		A10000000000000000000101 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* Models.swift */; };
+		A10000000000000000000102 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* Theme.swift */; };
+		A10000000000000000000103 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* Store.swift */; };
+		A10000000000000000000104 /* SyncClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* SyncClient.swift */; };
+		A10000000000000000000105 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000005 /* Views.swift */; };
+		A10000000000000000000200 /* Fonts/JetBrainsMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000050 /* Fonts/JetBrainsMono-Regular.ttf */; };
+		A10000000000000000000201 /* Fonts/JetBrainsMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000051 /* Fonts/JetBrainsMono-Bold.ttf */; };
+		A10000000000000000000202 /* Fonts/OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000052 /* Fonts/OFL.txt */; };
+		A10000000000000000000000 /* HackEx2ViewerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HackEx2ViewerApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000001 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		A10000000000000000000002 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		A10000000000000000000003 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		A10000000000000000000004 /* SyncClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncClient.swift; sourceTree = "<group>"; };
+		A10000000000000000000005 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		A10000000000000000000050 /* Fonts/JetBrainsMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fonts/JetBrainsMono-Regular.ttf; sourceTree = "<group>"; };
+		A10000000000000000000051 /* Fonts/JetBrainsMono-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fonts/JetBrainsMono-Bold.ttf; sourceTree = "<group>"; };
+		A10000000000000000000052 /* Fonts/OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Fonts/OFL.txt; sourceTree = "<group>"; };
+		A10000000000000000000060 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000061 /* HackEx2Viewer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HackEx2Viewer.entitlements; sourceTree = "<group>"; };
+		A10000000000000000000062 /* HackEx2Viewer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HackEx2Viewer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000070 /* HackEx2Viewer */ = {isa = PBXGroup; children = (A10000000000000000000000, A10000000000000000000001, A10000000000000000000002, A10000000000000000000003, A10000000000000000000004, A10000000000000000000005, A10000000000000000000050, A10000000000000000000051, A10000000000000000000052, A10000000000000000000060, A10000000000000000000061); path = HackEx2Viewer; sourceTree = "<group>"; };
+		A10000000000000000000071 /* Products */ = {isa = PBXGroup; children = (A10000000000000000000062); name = Products; sourceTree = "<group>"; };
+		A10000000000000000000072 = {isa = PBXGroup; children = (A10000000000000000000070, A10000000000000000000071); sourceTree = "<group>"; };
+		A10000000000000000000080 /* HackEx2Viewer */ = {isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000090; buildPhases = (A10000000000000000000081, A10000000000000000000082, A10000000000000000000083); buildRules = (); dependencies = (); name = HackEx2Viewer; productName = HackEx2Viewer; productReference = A10000000000000000000062; productType = "com.apple.product-type.application"; };
+		A10000000000000000000081 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000100, A10000000000000000000101, A10000000000000000000102, A10000000000000000000103, A10000000000000000000104, A10000000000000000000105); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000082 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000083 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000200, A10000000000000000000201, A10000000000000000000202); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000084 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {A10000000000000000000080 = {CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = A10000000000000000000091; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = A10000000000000000000072; productRefGroup = A10000000000000000000071; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000080); };
+		A10000000000000000000092 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_ENTITLEMENTS = HackEx2Viewer/HackEx2Viewer.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = HackEx2Viewer/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = tools.hackex2.viewer; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		A10000000000000000000093 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_ENTITLEMENTS = HackEx2Viewer/HackEx2Viewer.entitlements; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = HackEx2Viewer/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = tools.hackex2.viewer; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		A10000000000000000000094 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; }; name = Debug; };
+		A10000000000000000000095 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 5.0; }; name = Release; };
+		A10000000000000000000090 /* Build configuration list for PBXNativeTarget */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000092, A10000000000000000000093); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000091 /* Build configuration list for PBXProject */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000094, A10000000000000000000095); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = A10000000000000000000084 /* Project object */;
+}
