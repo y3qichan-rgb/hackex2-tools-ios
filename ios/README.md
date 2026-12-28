@@ -68,3 +68,5 @@ in `~/memory/topics/pc-and-devices.md`. Not chased here.
   the viewer does not recompute them.
 - Discord OAuth login flow in-app is not implemented; token is pasted
   manually until the server is deployed.
+
+<!-- CI retrigger: runner acquisition retry -->
