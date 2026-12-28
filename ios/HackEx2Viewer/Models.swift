@@ -25,8 +25,8 @@ struct Player: Identifiable, Codable, Hashable {
     var lastReset: Date?
     var expectedBasis: String?
     var hourBars: [Double] = Array(repeating: 0, count: 24) // collection by hour
-    var apps: [String: Int] = [:]     // bypasser/cracker/proxy/antivirus/keygen/trace/backdoor
-    var status: [String: Int] = [:]   // spam/rootkit (siphon display omitted)
+    var apps: [String: Int] = [:]     // owned: bypasser/cracker/proxy/antivirus/keygen/trace/spam/rootkit
+    var status: [String: Int] = [:]   // deployed spam/rootkit (siphon display omitted)
     var missing: Bool = false
     var lastSeen: Date?
 }

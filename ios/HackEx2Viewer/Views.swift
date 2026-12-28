@@ -7,15 +7,15 @@ struct RootView: View {
         ZStack {
             TabView {
                 HomeView(showSettings: $showSettings)
-                    .tabItem { Label("Home", systemImage: "house") }
+                    .tabItem { Label { Text("Home") } icon: { commonIconImage("home") } }
                 PlayersView()
-                    .tabItem { Label("Players", systemImage: "person.2") }
+                    .tabItem { Label { Text("Players") } icon: { commonIconImage("players") } }
                 QueueView()
-                    .tabItem { Label("Queue", systemImage: "list.bullet") }
+                    .tabItem { Label { Text("Queue") } icon: { commonIconImage("queue") } }
                 RankingsView()
-                    .tabItem { Label("Rank", systemImage: "chart.bar") }
+                    .tabItem { Label { Text("Rank") } icon: { commonIconImage("rankings") } }
                 CrewsView()
-                    .tabItem { Label("Crews", systemImage: "shield") }
+                    .tabItem { Label { Text("Crews") } icon: { commonIconImage("crews") } }
             }
             .tint(state.theme.accent)
             if state.theme == .hackex2 { ScanlineOverlay() }
@@ -95,12 +95,12 @@ struct HomeView: View {
             .navigationTitle("HackEx2 Tools")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { showSettings = true } label: { Image(systemName: "gearshape") }
+                    Button { showSettings = true } label: { CommonIcon(name: "settings", size: 20) }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { Task { await state.refresh() } } label: {
                         if state.syncing { ProgressView() }
-                        else { Image(systemName: "arrow.clockwise") }
+                        else { CommonIcon(name: "refresh", size: 20) }
                     }
                 }
             }
@@ -166,6 +166,12 @@ struct Tile: View {
     @EnvironmentObject var state: AppState
     let label: String
     let level: Int?
+    static func slug(_ label: String) -> String {
+        ["DEV": "device", "NET": "network", "FW": "firewall", "ENC": "encryptor",
+         "BYP": "bypasser", "CRK": "password-cracker", "PRX": "proxy",
+         "AV": "antivirus", "KEY": "keygen", "TRC": "trace",
+         "SPAM": "spam", "ROOT": "rootkit"][label] ?? "info"
+    }
     var body: some View {
         VStack(spacing: 4) {
             ZStack(alignment: .bottom) {
@@ -174,8 +180,8 @@ struct Tile: View {
                     .overlay(RoundedRectangle(cornerRadius: 6)
                         .stroke(state.theme.border, lineWidth: 1))
                     .frame(width: 52, height: 52)
-                Text(label).font(.mono(12))
-                    .foregroundStyle(level == nil ? state.theme.muted : state.theme.text)
+                SoftwareIcon(slug: Tile.slug(label))
+                    .foregroundStyle(level == nil ? state.theme.muted : state.theme.accent)
                     .padding(.bottom, 16)
                 Text(level.map(String.init) ?? "—")
                     .font(.mono(12, bold: true))
@@ -256,7 +262,7 @@ struct ProfileView: View {
                     Text("EXPECTED CRYPTO").font(.mono(12))
                         .foregroundStyle(state.theme.muted)
                     Button { showInfo = true } label: {
-                        Image(systemName: "info.circle").font(.system(size: 14))
+                        CommonIcon(name: "info", size: 14)
                     }
                     .foregroundStyle(state.theme.muted)
                     Spacer()
@@ -289,7 +295,7 @@ struct ProfileView: View {
                 tileRow([("BYP", player.apps["bypasser"]), ("CRK", player.apps["cracker"]),
                          ("PRX", player.apps["proxy"]), ("AV", player.apps["antivirus"])])
                 tileRow([("KEY", player.apps["keygen"]), ("TRC", player.apps["trace"]),
-                         ("BKD", player.apps["backdoor"])])
+                         ("SPAM", player.apps["spam"]), ("ROOT", player.apps["rootkit"])])
                 SectionTitle(text: "STATUS")
                 tileRow([("SPAM", player.status["spam"]), ("ROOT", player.status["rootkit"])])
             }
